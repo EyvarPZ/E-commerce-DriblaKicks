@@ -4,14 +4,12 @@ Portal web multimedia e interactivo de una tienda de **tenis de basquetbol**. Es
 
 Desde la página puedes:
 
-- explorar una **galería destacada en 3D** (Swiper coverflow con autoplay);
-- filtrar un **catálogo de tarjetas animadas**;
-- ver las **novedades en tarjetas giratorias**;
-- armar un **carrito que se conserva al recargar** y pagar con el **servidor de pagos en Node.js**, que valida cada pedido y lo guarda en una base de datos.
+- Explorar una **galería destacada en 3D** (Swiper coverflow con autoplay);
+- Filtrar un **catálogo de tarjetas animadas**;
+- Ver las **novedades en tarjetas giratorias**;
+- Armar un **carrito que se conserva al recargar** y pagar con el **servidor de pagos en Node.js**, que valida cada pedido y lo guarda en una base de datos.
 
 La página funciona en computadora y en móvil, tiene modo claro/oscuro y se puede usar completa con el teclado.
-
-> Proyecto académico (Maestría en Diseño de Proyectos Multimedia, USB México). La línea «AirCourt» y los precios son ficticios. El servidor procesa y registra los pedidos, pero no está conectado a un banco: **no se realizan cargos reales**.
 
 ---
 
@@ -37,26 +35,6 @@ La página funciona en computadora y en móvil, tiene modo claro/oscuro y se pue
 - **JavaScript ES6+:** un script principal como módulo (`type="module"`), dividido en 15 secciones comentadas, e `IntersectionObserver` para las animaciones al hacer scroll.
 - **Librerías locales (sin CDN):** [Swiper](https://swiperjs.com) 14.4.0 y [Font Awesome](https://fontawesome.com) Free 7.3.1.
 - **Node.js 22 o superior:** servidor de pagos (`js/server.js`), sin dependencias de npm.
-
-## Instalación y ejecución
-
-```bash
-git clone https://github.com/<usuario>/<repositorio>.git
-cd <repositorio>
-```
-
-**Ejecuta el servidor (obligatorio para pagar)**
-
-```bash
-node js/server.js
-# Abre http://localhost:3000
-```
-
-Variables opcionales: `PORT=8080 node js/server.js` o `HOST=0.0.0.0 node js/server.js`.
-
-Con *Live Server* o `python -m http.server` la tienda se ve completa, pero el pago queda bloqueado con el aviso «El servidor de pagos no está disponible»: abre siempre la tienda desde `http://localhost:3000`.
-
-> ⚠️ No abras `index.html` con doble clic (`file://`): el navegador bloquea los módulos de JavaScript y la consola muestra un error de CORS.
 
 ## Uso
 
@@ -108,20 +86,3 @@ Driblakicks/
 
 Cada función de JavaScript tiene un comentario JSDoc con su propósito, `@param` y `@returns`.
 
-## Accesibilidad
-
-- Enlace «Saltar al contenido», landmarks, jerarquía de títulos y `aria-labelledby` en cada sección.
-- `aria-expanded` en el menú, `aria-pressed` en el tema, `aria-live` en resultados y avisos, y `aria-invalid` en los errores.
-- Cada imagen tiene un `alt` que describe modelo, color y uso.
-- Las animaciones respetan `prefers-reduced-motion`: si el sistema pide menos movimiento, se desactivan.
-
-## Seguridad del pago
-
-El servidor **vuelve a validar el pedido** y **recalcula los precios con su propio catálogo** (una copia dentro de `js/server.js`; si cambias un precio en `js/main.js`, cámbialo también ahí), así que un precio manipulado desde el navegador se ignora. No se guarda el número completo de la tarjeta ni el CVC.
-
-Para cobrar dinero real habría que conectar el servidor al SDK de un proveedor (Stripe, Mercado Pago, Conekta) con tokenización, para que los datos de tarjeta nunca pasen por un servidor propio.
-
-## Créditos
-
-- Swiper (MIT) y Font Awesome Free (iconos CC BY 4.0, fuentes SIL OFL 1.1, código MIT).
-- Fotografías de producto y portada: archivos del proyecto (`assets/images`). `aircourt-11.jpg` y `aircourt-12.jpg` son variantes de color creadas a partir de `aircourt-5.jpg` y `aircourt-6.jpg`.
