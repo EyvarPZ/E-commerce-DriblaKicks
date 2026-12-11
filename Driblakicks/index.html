@@ -1,0 +1,668 @@
+<!DOCTYPE html> <!-- Versión utilizada -->
+<html lang="es-MX" data-theme="light"> <!-- Lenguaje del documento -->
+
+<head>
+    <!-- Metadatos de la página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tienda de venta de tenis de basquetbol.
+    Explora el catálogo, filtra por posición, corte y talla, y arma tu carrito.">
+    <meta name="theme-color" content="#f6f4f1">
+    <title>DriblaKicks | E-commerce</title> <!-- Titulo de la página -->
+    <link rel="icon" href="./assets/images/logo.png" type="image/png"> <!-- Icono de la pestaña -->
+
+    <!-- Librerías locales: Font Awesome 7.3.1 y Swiper 14.4.0 -->
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/swiper-bundle.min.css">
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- Aplica el tema guardado (claro/oscuro) antes de pintar la página -->
+    <script src="./js/theme-init.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <!-- Barra de promociones (marquesina) -->
+    <aside class="top-marquee" id="inicio" aria-label="Promociones">
+        <div class="top-marquee__track">
+            <span>Domina la duela</span>
+            <span>Muévete diferente</span>
+            <span>Hechas para jugar</span>
+            <span>Deja huella y juega</span>
+            <span>Envío gratis en todos los pedidos</span>
+            <!-- Copia para el desplazamiento continuo (oculta a lectores de pantalla) -->
+            <span aria-hidden="true">Domina la duela</span>
+            <span aria-hidden="true">Muévete diferente</span>
+            <span aria-hidden="true">Hechas para jugar</span>
+            <span aria-hidden="true">Deja huella y juega</span>
+            <span aria-hidden="true">Envío gratis en todos los pedidos</span>
+        </div>
+    </aside>
+
+    <!-- Encabezado global: marca, menú y acciones -->
+    <header class="site-header">
+        <div class="container header_bar">
+            <a href="#inicio" class="brand" aria-label="DriblaKicks, ir al inicio">
+                <img class="brand__logo" src="./assets/images/logo.png" width="40" height="40" alt="">
+                <span>Dribla<strong>Kicks</strong></span>
+            </a>
+
+            <nav class="site-nav" id="menu-principal" aria-label="Navegación principal">
+                <ul class="site-nav__list">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#novedades">Novedades</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false"
+                    aria-label="Activar modo oscuro">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <button id="cart-toggle" class="icon-btn" type="button" aria-controls="cart-drawer"
+                    aria-haspopup="dialog">
+                    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                    <span id="cart-count" class="cart-toggle__count" aria-hidden="true">0</span>
+                    <span class="visually-hidden" id="cart-toggle-label">Abrir carrito, 0 artículos</span>
+                </button>
+                <!-- Botón hamburguesa: abre el panel lateral (móvil y laptop) -->
+                <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-controls="menu-lateral"
+                    aria-haspopup="dialog" aria-expanded="false" aria-label="Abrir menú principal">
+                    <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main id="contenido" tabindex="-1">
+
+        <!-- Portada -->
+        <section class="hero" aria-labelledby="heroTitle">
+            <img class="hero__img" src="./assets/images/hero.jpg" width="1774" height="887"
+                alt="Par de tenis de basquetbol negros con suela naranja junto a un balón sobre la duela de un estadio iluminado">
+            <div class="container hero__content">
+                <p class="eyebrow reveal">Nueva temporada 2026</p>
+                <h1 id="heroTitle" class="hero__title reveal">Domina la duela <span>a tu estilo</span></h1>
+                <p class="hero__text reveal">Tenis de basquetbol diseñados para jugar con estilo, soporte y
+                    comodidad en cada posición.</p>
+                <div class="hero__actions reveal">
+                    <a href="#catalogo" class="btn btn--primary">Explorar catálogo <i
+                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="#novedades" class="btn btn--ghost">Ver novedades</a>
+                </div>
+                <ul class="hero__stats reveal" aria-label="DriblaKicks en números">
+                    <li><strong data-count="12" data-suffix="+">12+</strong> modelos</li>
+                    <li><strong data-count="48" data-suffix=" h">48 h</strong> de entrega</li>
+                    <li><strong data-count="30" data-suffix=" días">30 días</strong> para cambios</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Beneficios -->
+        <section class="benefits container" aria-label="Beneficios de compra">
+            <ul class="benefits__list">
+                <li class="benefit reveal"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+                    <span><strong>Envío gratis</strong> en todos los pedidos</span></li>
+                <li class="benefit reveal"><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>
+                    <span><strong>30 días</strong> para cambios de talla</span></li>
+                <li class="benefit reveal"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span><strong>Pago seguro</strong> validado en servidor</span></li>
+                <li class="benefit reveal"><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i>
+                    <span><strong>Guía de tallas</strong> para elegir tu par</span></li>
+            </ul>
+        </section>
+
+        <!-- Galería destacada (Swiper · Effect coverflow con autoplay) -->
+        <section id="galeria" class="section section--galeria" aria-labelledby="galeriaTitle">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Lo más buscado</p>
+                    <h2 id="galeriaTitle" class="section-title">Galería destacada</h2>
+                    <p>Desliza, arrastra o usa las flechas del teclado.</p>
+                </header>
+                <div class="swiper galeriaSwiper" aria-label="Galería destacada de tenis">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="./assets/images/aircourt-1.jpg" width="720" height="720"
+                                alt="Tenis de basquetbol AirCourt Velocity azul rey con blanco, corte medio, para base">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./assets/images/aircourt-2.jpg" width="720" height="720"
+                                alt="Tenis de basquetbol AirCourt Blaze negro con naranja, corte medio, para alero">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./assets/images/aircourt-3.jpg" width="720" height="720"
+                                alt="Tenis de basquetbol AirCourt Sunset crema con naranja, corte bajo, para base">
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="./assets/images/aircourt-4.jpg" width="720" height="720"
+                                alt="Tenis de basquetbol AirCourt Forest verde bosque con lima, corte alto, para poste">
+                        </div>
+                    </div>
+                    <!-- Botones de navegación -->
+                    <button class="swiper-button-prev" type="button" aria-label="Anterior"></button>
+                    <button class="swiper-button-next" type="button" aria-label="Siguiente"></button>
+                    <!-- Paginación (puntos) -->
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catálogo: tarjetas animadas con filtros -->
+        <section id="catalogo" class="section section--catalogo" aria-labelledby="catalogoTitle">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Encuentra tu par</p>
+                    <h2 id="catalogoTitle" class="section-title">Catálogo</h2>
+                    <p>Filtra por corte, posición y precio. Elige tu talla y agrégalo al carrito.</p>
+                </header>
+
+                <form id="filters" class="filters reveal" aria-label="Filtros del catálogo" role="search">
+                    <div class="field field--search">
+                        <label for="fSearch">Buscar</label>
+                        <div class="field__icon">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input id="fSearch" name="search" type="search" placeholder="Modelo o color"
+                                autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="fCut">Corte</label>
+                        <select id="fCut" name="cut">
+                            <option value="todos">Todos</option>
+                            <option value="bajo">Bajo</option>
+                            <option value="medio">Medio</option>
+                            <option value="alto">Alto</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fPos">Posición</label>
+                        <select id="fPos" name="position">
+                            <option value="todos">Todas</option>
+                            <option value="base">Base</option>
+                            <option value="alero">Alero</option>
+                            <option value="poste">Poste</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="fSort">Ordenar</label>
+                        <select id="fSort" name="sort">
+                            <option value="destacados">Destacados</option>
+                            <option value="precio-asc">Precio: menor a mayor</option>
+                            <option value="precio-desc">Precio: mayor a menor</option>
+                            <option value="calificacion">Mejor calificados</option>
+                        </select>
+                    </div>
+                    <div class="field field--range">
+                        <label for="fPrice">Precio máximo: <output id="fPriceOut" for="fPrice">$4,000</output></label>
+                        <input id="fPrice" name="maxPrice" type="range" min="1500" max="4000" step="100" value="4000">
+                    </div>
+                    <button class="btn btn--ghost filters__reset" type="reset">
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Limpiar
+                    </button>
+                </form>
+
+                <p class="results-status" id="results-status" role="status" aria-live="polite">Cargando catálogo…</p>
+
+                <div class="product-grid" id="product-grid"></div>
+
+                <div class="empty-state" id="empty-state" hidden>
+                    <i class="fa-solid fa-basketball" aria-hidden="true"></i>
+                    <p>No encontramos modelos con esos filtros.</p>
+                    <button class="btn btn--primary" type="button" id="empty-reset">Limpiar filtros</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Novedades: tarjetas giratorias (flip) -->
+        <section id="novedades" class="section section--novedades" aria-labelledby="novedadesTitle">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Recién llegados</p>
+                    <h2 id="novedadesTitle" class="section-title">Novedades</h2>
+                    <p>Pasa el cursor o toca cada tarjeta para ver sus detalles.</p>
+                </header>
+                <div class="novedades__grid">
+                    <article class="flip-card reveal" aria-labelledby="nov-1">
+                        <div class="flip-card__inner">
+                            <div class="flip-card__face flip-card__front">
+                                <img src="./assets/images/aircourt-5.jpg" width="900" height="600" loading="lazy"
+                                    alt="Tenis de basquetbol AirCourt Royal azul rey monocromático, corte alto, para poste">
+                                <h3 id="nov-1">AirCourt Royal</h3>
+                                <p>Azul total · Corte alto</p>
+                            </div>
+                            <div class="flip-card__face flip-card__back">
+                                <h4>Royal · Azul Total</h4>
+                                <ul class="specs">
+                                    <li><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> Corte alto</li>
+                                    <li><i class="fa-solid fa-basketball" aria-hidden="true"></i> Ideal para poste</li>
+                                    <li><i class="fa-solid fa-star" aria-hidden="true"></i> 4.5 de 5</li>
+                                </ul>
+                                <p class="flip-card__price">$2,699</p>
+                                <a href="#catalogo" class="btn btn--primary" data-search="Royal">Ver en catálogo</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="flip-card reveal" aria-labelledby="nov-2">
+                        <div class="flip-card__inner">
+                            <div class="flip-card__face flip-card__front">
+                                <img src="./assets/images/aircourt-6.jpg" width="900" height="600" loading="lazy"
+                                    alt="Tenis de basquetbol AirCourt Inferno rojo con negro, corte medio, para alero">
+                                <h3 id="nov-2">AirCourt Inferno</h3>
+                                <p>Rojo y negro · Corte medio</p>
+                            </div>
+                            <div class="flip-card__face flip-card__back">
+                                <h4>Inferno · Rojo y Negro</h4>
+                                <ul class="specs">
+                                    <li><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> Corte medio</li>
+                                    <li><i class="fa-solid fa-basketball" aria-hidden="true"></i> Ideal para alero</li>
+                                    <li><i class="fa-solid fa-star" aria-hidden="true"></i> 4.8 de 5</li>
+                                </ul>
+                                <p class="flip-card__price">$2,999</p>
+                                <a href="#catalogo" class="btn btn--primary" data-search="Inferno">Ver en catálogo</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="flip-card reveal" aria-labelledby="nov-3">
+                        <div class="flip-card__inner">
+                            <div class="flip-card__face flip-card__front">
+                                <img src="./assets/images/aircourt-7.jpg" width="900" height="600" loading="lazy"
+                                    alt="Tenis de basquetbol AirCourt Volt verde neón con negro, corte medio, para base">
+                                <h3 id="nov-3">AirCourt Volt</h3>
+                                <p>Neón · Corte medio</p>
+                            </div>
+                            <div class="flip-card__face flip-card__back">
+                                <h4>Volt · Neón</h4>
+                                <ul class="specs">
+                                    <li><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i> Corte medio</li>
+                                    <li><i class="fa-solid fa-basketball" aria-hidden="true"></i> Ideal para base</li>
+                                    <li><i class="fa-solid fa-star" aria-hidden="true"></i> 4.6 de 5</li>
+                                </ul>
+                                <p class="flip-card__price">$2,799</p>
+                                <a href="#catalogo" class="btn btn--primary" data-search="Volt">Ver en catálogo</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Llamado a la acción -->
+        <section class="cta container reveal" aria-labelledby="ctaTitle">
+            <div>
+                <h2 id="ctaTitle">Elige tu talla</h2>
+                <p>Consulta la guía de equivalencias MX antes de agregar tu par al carrito.</p>
+            </div>
+            <a href="#guia-tallas" class="btn btn--light">Ver guía de tallas <i class="fa-solid fa-arrow-right"
+                    aria-hidden="true"></i></a>
+        </section>
+
+        <!-- Testimonios: tarjetas animadas con avatares de Font Awesome -->
+        <section id="testimonios" class="section section--testimonios" aria-labelledby="testimoniosTitle">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Voces de la duela</p>
+                    <h2 id="testimoniosTitle" class="section-title">Testimonios</h2>
+                    <p>Testimonios ilustrativos creados para este proyecto académico.</p>
+                </header>
+                <div class="testimonials__grid">
+                    <figure class="testimonial reveal">
+                        <i class="fa-solid fa-quote-left testimonial__quote" aria-hidden="true"></i>
+                        <p class="testimonial__stars" aria-label="Calificación: 5 de 5">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                        </p>
+                        <blockquote>
+                            <p>Los Velocity son ligerísimos. Por fin un tenis de base que no me pesa en el último cuarto.</p>
+                        </blockquote>
+                        <figcaption class="testimonial__author">
+                            <span class="avatar avatar--orange"><i class="fa-solid fa-user-ninja" aria-hidden="true"></i></span>
+                            <span><strong>Valeria M.</strong> Base · Liga municipal</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="testimonial reveal">
+                        <i class="fa-solid fa-quote-left testimonial__quote" aria-hidden="true"></i>
+                        <p class="testimonial__stars" aria-label="Calificación: 5 de 5">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                        </p>
+                        <blockquote>
+                            <p>Con los Blaze tengo tracción desde el primer partido; aguantan cortes fuertes sin perder el piso.</p>
+                        </blockquote>
+                        <figcaption class="testimonial__author">
+                            <span class="avatar avatar--blue"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
+                            <span><strong>Diego R.</strong> Alero · Liga universitaria</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="testimonial reveal">
+                        <i class="fa-solid fa-quote-left testimonial__quote" aria-hidden="true"></i>
+                        <p class="testimonial__stars" aria-label="Calificación: 4 de 5">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-regular fa-star" aria-hidden="true"></i>
+                        </p>
+                        <blockquote>
+                            <p>Juego de poste y el soporte de tobillo de los Forest se nota en cada rebote.</p>
+                        </blockquote>
+                        <figcaption class="testimonial__author">
+                            <span class="avatar avatar--green"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i></span>
+                            <span><strong>Andrés T.</strong> Poste · Torneo de barrio</span>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <details class="size-guide reveal" id="guia-tallas">
+                    <summary><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> Guía de tallas</summary>
+                    <table>
+                        <caption>Equivalencias de talla de calzado</caption>
+                        <thead>
+                            <tr><th scope="col">MX (cm)</th><th scope="col">US</th><th scope="col">EU</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>25</td><td>7</td><td>40</td></tr>
+                            <tr><td>26</td><td>8</td><td>41</td></tr>
+                            <tr><td>27</td><td>9</td><td>42.5</td></tr>
+                            <tr><td>28</td><td>10</td><td>44</td></tr>
+                            <tr><td>29</td><td>11</td><td>45</td></tr>
+                            <tr><td>30</td><td>12</td><td>46</td></tr>
+                        </tbody>
+                    </table>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="site-footer" id="contacto">
+        <!-- Franja superior: marca y frase -->
+        <div class="site-footer__inner site-footer__top">
+            <a href="#inicio" class="footer-brand" aria-label="DriblaKicks, volver al inicio">
+                <img src="./assets/images/logo.png" width="56" height="56" alt="">
+                <span>Dribla<strong>Kicks</strong></span>
+            </a>
+            <p class="footer-tagline">Tenis de basquetbol para cada posición y cada cancha.</p>
+        </div>
+
+        <!-- Columnas de enlaces e información -->
+        <div class="site-footer__inner site-footer__grid">
+            <section class="footer-col" aria-labelledby="footerSocial">
+                <h2 class="footer-col__title" id="footerSocial">Síguenos</h2>
+                <p>Lanzamientos, retos y jugadas de la comunidad.</p>
+                <ul class="social" aria-label="Redes sociales">
+                    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (se abre en una pestaña nueva)"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (se abre en una pestaña nueva)"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok (se abre en una pestaña nueva)"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></li>
+                    <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (se abre en una pestaña nueva)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube (se abre en una pestaña nueva)"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+                </ul>
+            </section>
+
+            <nav class="footer-col" aria-labelledby="footerShop">
+                <h2 class="footer-col__title" id="footerShop">Tienda</h2>
+                <ul class="footer-links">
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#novedades">Novedades</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                </ul>
+            </nav>
+
+            <section class="footer-col" aria-labelledby="footerHelp">
+                <h2 class="footer-col__title" id="footerHelp">Ayuda</h2>
+                <ul class="footer-info">
+                    <li><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Envío gratis en todos los pedidos</li>
+                    <li><i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> 30 días para cambios</li>
+                    <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Pago seguro</li>
+                    <li><i class="fa-solid fa-ruler-horizontal" aria-hidden="true"></i> <a href="#guia-tallas">Guía de tallas</a></li>
+                </ul>
+            </section>
+
+            <section class="footer-col" aria-labelledby="footerContact">
+                <h2 class="footer-col__title" id="footerContact">Contacto</h2>
+                <address class="footer-info">
+                    <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Ciudad de México, México</p>
+                    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:dev@driblakicks.com">dev@driblakicks.com</a></p>
+                    <p><i class="fa-solid fa-clock" aria-hidden="true"></i> Lun a sáb · 10:00 a 15:00</p>
+                </address>
+            </section>
+        </div>
+
+        <!-- Marca de agua decorativa -->
+        <p class="footer-watermark" aria-hidden="true">DRIBLAKICKS</p>
+
+        <!-- Franja inferior -->
+        <div class="site-footer__inner site-footer__bottom">
+            <p>© <span id="year">2026</span> DriblaKicks</p>
+            <ul class="payments" aria-label="Formas de pago aceptadas">
+                <li><i class="fa-brands fa-cc-visa" aria-hidden="true"></i><span class="visually-hidden">Visa</span></li>
+                <li><i class="fa-brands fa-cc-mastercard" aria-hidden="true"></i><span class="visually-hidden">Mastercard</span></li>
+                <li><i class="fa-brands fa-cc-amex" aria-hidden="true"></i><span class="visually-hidden">American Express</span></li>
+            </ul>
+            <a href="#inicio" class="to-top" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <!-- Plantilla de tarjeta de producto (la usa la sección 11 de js/main.js) -->
+    <template id="product-card-template">
+        <article class="product-card reveal">
+            <figure class="product-card__media">
+                <img class="product-card__img" src="./assets/images/logo.png" alt="" width="900" height="600" loading="lazy">
+                <span class="badge product-card__badge" hidden></span>
+                <span class="product-card__rating"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="visually-hidden">Calificación:</span></span>
+            </figure>
+            <div class="product-card__body">
+                <p class="product-card__brand"></p>
+                <h3 class="product-card__title"></h3>
+                <p class="product-card__meta"></p>
+                <p class="product-card__desc"></p>
+                <div class="product-card__buy">
+                    <p class="product-card__price"></p>
+                    <div class="field field--size">
+                        <label class="product-card__size-label visually-hidden">Talla</label>
+                        <select class="product-card__size">
+                            <option value="">Talla</option>
+                        </select>
+                    </div>
+                </div>
+                <small class="field__error" hidden>Elige una talla para continuar.</small>
+                <button class="btn btn--primary btn--block product-card__add" type="button">
+                    <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> <span>Agregar</span>
+                </button>
+            </div>
+        </article>
+    </template>
+
+    <!-- Menú hamburguesa: panel lateral -->
+    <dialog class="offcanvas" id="menu-lateral" aria-labelledby="menu-lateral-title">
+        <div class="offcanvas__inner">
+            <header class="offcanvas__head">
+                <a href="#inicio" class="footer-brand offcanvas__brand" aria-label="DriblaKicks, ir al inicio">
+                    <img src="./assets/images/logo.png" width="40" height="40" alt="">
+                    <span>Dribla<strong>Kicks</strong></span>
+                </a>
+                <button class="icon-btn offcanvas__close" type="button" data-close aria-label="Cerrar menú">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </header>
+            <h2 id="menu-lateral-title" class="offcanvas__title">Menú</h2>
+            <nav aria-label="Secciones de la página">
+                <ol class="offcanvas__links">
+                    <li><a href="#inicio"><span class="offcanvas__num">01</span> Inicio <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#galeria"><span class="offcanvas__num">02</span> Galería <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#catalogo"><span class="offcanvas__num">03</span> Catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#novedades"><span class="offcanvas__num">04</span> Novedades <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#testimonios"><span class="offcanvas__num">05</span> Testimonios <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#guia-tallas"><span class="offcanvas__num">06</span> Guía de tallas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+                    <li><a href="#contacto"><span class="offcanvas__num">07</span> Contacto <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+                </ol>
+            </nav>
+            <p class="offcanvas__tagline" aria-hidden="true">Domina la duela.</p>
+        </div>
+    </dialog>
+
+    <!-- Carrito lateral -->
+    <dialog class="drawer" id="cart-drawer" aria-labelledby="cart-title">
+        <div class="drawer__inner">
+            <header class="drawer__head">
+                <h2 id="cart-title"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Tu carrito</h2>
+                <button class="icon-btn" type="button" data-close aria-label="Cerrar carrito">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </header>
+            <p class="drawer__empty" id="cart-empty">Tu carrito está vacío. ¡Encuentra tu próximo par en el catálogo!</p>
+            <ul class="cart-list" id="cart-items" aria-label="Artículos en el carrito"></ul>
+            <footer class="drawer__foot" id="cart-summary">
+                <p class="shipping-hint" id="shipping-hint"></p>
+                <dl class="totals">
+                    <div><dt>Subtotal</dt><dd id="cart-subtotal">$0.00</dd></div>
+                    <div><dt>Envío</dt><dd id="cart-shipping">$0.00</dd></div>
+                    <div class="totals__total"><dt>Total</dt><dd id="cart-total">$0.00</dd></div>
+                </dl>
+                <button class="btn btn--primary btn--block" type="button" id="checkout-open">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i> Pagar
+                </button>
+                <button class="btn btn--ghost btn--block" type="button" id="cart-clear">
+                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Vaciar carrito
+                </button>
+            </footer>
+        </div>
+    </dialog>
+
+    <!-- Pago (servidor de pagos en Node.js) -->
+    <dialog class="modal checkout" id="checkout" aria-labelledby="checkout-title">
+        <div class="modal__inner">
+            <button class="icon-btn modal__close" type="button" data-close aria-label="Cerrar pago">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <h2 id="checkout-title"><i class="fa-solid fa-lock" aria-hidden="true"></i> Pago seguro</h2>
+            <p class="checkout__mode" id="checkout-mode" role="status" aria-live="polite"></p>
+
+            <form id="checkout-form" novalidate>
+                <!-- Resumen: solo número de artículos y total a pagar -->
+                <section class="pay-summary" aria-labelledby="pay-summary-title">
+                    <h3 id="pay-summary-title" class="visually-hidden">Resumen del pedido</h3>
+                    <div class="pay-summary__item">
+                        <span><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Artículos</span>
+                        <strong id="checkout-count" aria-live="polite">0</strong>
+                    </div>
+                    <div class="pay-summary__item pay-summary__item--total">
+                        <span>Total a pagar</span>
+                        <strong id="checkout-total" aria-live="polite">$0.00</strong>
+                        <small class="pay-summary__note"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Envío gratis incluido</small>
+                    </div>
+                </section>
+
+                <!-- Paso 1: datos personales -->
+                <fieldset class="field-group pay-step">
+                    <legend><span class="pay-step__num" aria-hidden="true">1</span> Datos personales</legend>
+                    <div class="field">
+                        <label for="c-name">Nombre completo</label>
+                        <input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-error">
+                        <small class="field__error" id="c-name-error" hidden></small>
+                    </div>
+                    <div class="field">
+                        <label for="c-email">Correo electrónico</label>
+                        <input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-error">
+                        <small class="field__error" id="c-email-error" hidden></small>
+                    </div>
+                    <div class="field-row field-row--address">
+                        <div class="field">
+                            <label for="c-address">Dirección</label>
+                            <input id="c-address" name="address" autocomplete="street-address" required aria-describedby="c-address-error">
+                            <small class="field__error" id="c-address-error" hidden></small>
+                        </div>
+                        <div class="field">
+                            <label for="c-zip">C.P.</label>
+                            <input id="c-zip" name="zip" inputmode="numeric" autocomplete="postal-code" required maxlength="5" aria-describedby="c-zip-error">
+                            <small class="field__error" id="c-zip-error" hidden></small>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Paso 2: método de pago -->
+                <fieldset class="field-group pay-step" id="c-method" aria-describedby="c-method-error">
+                    <legend><span class="pay-step__num" aria-hidden="true">2</span> Método de pago</legend>
+                    <div class="pay-methods">
+                        <label class="pay-method">
+                            <input type="radio" name="method" value="visa" checked>
+                            <i class="fa-brands fa-cc-visa" aria-hidden="true"></i><span>VISA</span>
+                        </label>
+                        <label class="pay-method">
+                            <input type="radio" name="method" value="mastercard">
+                            <i class="fa-brands fa-cc-mastercard" aria-hidden="true"></i><span>Mastercard</span>
+                        </label>
+                        <label class="pay-method">
+                            <input type="radio" name="method" value="paypal">
+                            <i class="fa-brands fa-cc-paypal" aria-hidden="true"></i><span>PayPal</span>
+                        </label>
+                        <label class="pay-method">
+                            <input type="radio" name="method" value="stripe">
+                            <i class="fa-brands fa-cc-stripe" aria-hidden="true"></i><span>Stripe</span>
+                        </label>
+                    </div>
+                    <small class="field__error" id="c-method-error" hidden></small>
+
+                    <!-- Tarjeta (VISA, Mastercard y Stripe) -->
+                    <div class="pay-fields" id="card-fields">
+                        <div class="field">
+                            <label for="c-card">Número de tarjeta</label>
+                            <input id="c-card" name="cardNumber" inputmode="numeric" autocomplete="cc-number" required maxlength="23" aria-describedby="card-help c-card-error">
+                            <small class="field__hint" id="card-help"></small>
+                            <small class="field__error" id="c-card-error" hidden></small>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="c-exp">Vencimiento (MM/AA)</label>
+                                <input id="c-exp" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" required maxlength="5" aria-describedby="c-exp-error">
+                                <small class="field__error" id="c-exp-error" hidden></small>
+                            </div>
+                            <div class="field">
+                                <label for="c-cvc">CVC</label>
+                                <input id="c-cvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" required maxlength="4" aria-describedby="c-cvc-error">
+                                <small class="field__error" id="c-cvc-error" hidden></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cuenta PayPal -->
+                    <div class="pay-fields" id="paypal-fields" hidden>
+                        <div class="field">
+                            <label for="c-paypal">Correo de tu cuenta PayPal</label>
+                            <input id="c-paypal" name="paypalEmail" type="email" autocomplete="email" required disabled aria-describedby="paypal-help c-paypal-error">
+                            <small class="field__hint" id="paypal-help">Escribe el correo asociado a tu cuenta PayPal.</small>
+                            <small class="field__error" id="c-paypal-error" hidden></small>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <p class="form-alert" id="checkout-alert" role="alert" hidden></p>
+                <button class="btn btn--primary btn--block" type="submit" id="checkout-submit">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i> <span>Pagar ahora</span>
+                </button>
+                <p class="pay-secure"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Nunca guardamos el número completo de tu tarjeta ni el CVC.</p>
+            </form>
+
+            <div class="checkout__success" id="checkout-success" hidden tabindex="-1">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <h3>¡Pago aprobado!</h3>
+                <p id="checkout-success-text"></p>
+                <button class="btn btn--primary" type="button" data-close>Seguir comprando</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Avisos (también los leen los lectores de pantalla) -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Swiper JS (local) -->
+    <script src="./js/swiper-bundle.min.js"></script>
+    <!-- Galería destacada (Effect coverflow con autoplay) -->
+    <script src="./js/app-swiper.js"></script>
+    <!-- Módulo principal: menú, tema, catálogo, carrito y pago -->
+    <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
